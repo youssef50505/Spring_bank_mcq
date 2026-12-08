@@ -38,7 +38,18 @@ async function build() {
   const count = (source.match(/class="question-block"/g) || []).length;
   if (count !== QUESTIONS) throw new Error(`expected ${QUESTIONS} questions, found ${count}`);
 
-  const html = await minify(source, {
+  // Backticked tokens are inline code: turn them into real <code dir="ltr"> elements
+  // so the Latin run is isolated from the surrounding RTL text and the @ stays in
+  // front of the annotation name instead of being reordered to the end.
+  const CODE_CSS = [
+    'code[dir="ltr"]{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;',
+    'font-size:.92em;background:#eef0ff;color:#3b3f8f;padding:.05em .3em;border-radius:4px;',
+    'overflow-wrap:anywhere;white-space:normal}',
+  ].join('');
+  const inlineCode = (text) => text.replace(/`([^`\n]+)`/g, '<code dir="ltr">$1</code>');
+  const withCode = inlineCode(source).replace('</style>', CODE_CSS + '</style>');
+
+  const html = await minify(withCode, {
     collapseWhitespace: true,
     conservativeCollapse: true,
     removeComments: true,
