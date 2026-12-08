@@ -1,6 +1,6 @@
 <div align="center">
 
-# بنك أسئلة سبرينج بوت — 248 سؤال
+# بنك أسئلة سبرينج بوت · 248 سؤال
 
 **248 سؤال اختيار من متعدد في Spring وSpring Boot، كل سؤال مع الإجابة الصحيحة وشرح عربي ليه دي الإجابة.**
 
@@ -57,6 +57,6 @@ docs/screenshots/            الصورة اللي فوق
 
 ## الترخيص
 
-MIT — راجع [LICENSE](LICENSE).
+MIT، راجع [LICENSE](LICENSE).
 
 المؤلف: Youssef Hassan.
