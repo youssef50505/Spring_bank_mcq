@@ -4,12 +4,17 @@
 
 **248 سؤال اختيار من متعدد في Spring وSpring Boot، كل سؤال مع الإجابة الصحيحة وشرح عربي ليه دي الإجابة.**
 
+[![CI](https://github.com/youssef50505/Spring_bank_mcq/actions/workflows/ci.yml/badge.svg)](https://github.com/youssef50505/Spring_bank_mcq/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![HTML](https://img.shields.io/badge/HTML-single%20file-e34f26)
 
 <img src="docs/screenshots/home.png" alt="صفحة بنك الأسئلة: العنوان، وأول سؤال عن @SpringBootApplication مع الاختيارات والإجابة الصحيحة والشرح" width="860">
 
 </div>
+
+<p align="center">
+  <img src="docs/screenshots/mobile.png" alt="الشكل على الموبايل" width="260">
+</p>
 
 ## إيه ده؟
 
@@ -31,29 +36,86 @@
 
 ## الميزات
 
-- ملف واحد، من غير أي JavaScript ولا مكتبات ولا خطوة بناء
+- ملف HTML واحد بالـCSS جواه، من غير أي JavaScript ولا مكتبة خارجية ولا طلب لسيرفر تاني
 - تنسيق طباعة جاهز: كل سؤال مايتقطعش بين صفحتين لو طبعتها
 - تصميم موبايل، والخيارات بتتقري على شاشة صغيرة من غير سكرول أفقي
-- `vercel.json` جاهز لو حبيت تنشرها على Vercel كموقع ثابت
+- بناء إنتاجي: بيصغّر الصفحة ويطلع `dist/`، ومعاه سيرفر جاهز وDockerfile
 
 ## التشغيل
 
 ```bash
-git clone https://github.com/youssef50505/Spring_bank_mcq.git
-cd Spring_bank_mcq
+npm install     # مرة واحدة (أداة البناء فقط)
+npm run serve   # يبني dist/ ويخدمه على http://localhost:8080
 ```
 
-افتح `spring_boot_questions.html` في المتصفح، خلاص.
+## النشر في الإنتاج (Production)
 
-للنشر على Vercel: اربط المستودع، والملف `vercel.json` هيوجّه كل الطلبات لصفحة الأسئلة.
+```bash
+npm ci
+npm run build          # يكتب dist/index.html و dist/spring_boot_questions.html
+PORT=8080 npm start    # يخدم dist/ مع gzip وETag و/healthz
+curl -s localhost:8080/healthz   # {"status":"ok","uptime":1}
+```
+
+البناء بيصغّر الصفحة بـ`html-minifier-terser`، وبيفشل لو عدد الأسئلة مش 248، أو أي كلاس أساسي ضاع أثناء التصغير، أو الصفحة بتطلب أي أصل خارجي، أو فيه إيموجي في الواجهة. الملف المصدري ما بيتلمسش.
+
+نتيجة البناء الحالية:
+
+| الملف | قبل | بعد | بعد gzip |
+|---|---|---|---|
+| `index.html` | 343,916 | 268,436 | 41,879 |
+
+### Docker
+
+```bash
+docker build -t spring-bank .
+docker run --rm -p 8080:8080 spring-bank
+```
+
+صورة متعددة المراحل: `node:22-alpine` للبناء ثم `nginx:1.27-alpine` للتشغيل، وفيها `HEALTHCHECK` على `/healthz`.
+
+### إعدادات
+
+| المتغير | الافتراضي | الاستخدام |
+|---|---|---|
+| `PORT` | `8080` | بورت السيرفر (وسيرفر nginx داخل الصورة) |
+| `HOST` | `0.0.0.0` | عنوان الاستماع |
+
+انسخ `.env.example` إلى `.env`. الملف فيه أسماء المتغيرات فقط، بدون أي أسرار.
+
+## النشر على Vercel
+
+`vercel.json` بقى بيبني المشروع وينشر `dist/`، فالصفحة متاحة على `/`، و`/spring_boot_questions.html` لسه شغالة لأن البناء بيكتب نسخة بنفس الاسم القديم.
+
+## الاختبارات
+
+```bash
+npm test
+```
+
+13 اختبار على البناء والسيرفر: 248 سؤال باختياراتهم وإجاباتهم وشروحهم بعد التصغير، النسخة القديمة بنفس المسار مطابقة للصفحة، مفيش أي طلب خارجي ومفيش `<script>`، مفيش إيموجي، الصفحة أصغر من المصدر والنص العربي سليم، والملف المصدري ما اتغيرش. وعلى السيرفر: `/healthz`، ضغط gzip، 304 مع `If-None-Match`، والمسار القديم، ورفض المسارات الغلط والـPOST.
 
 ## بنية المشروع
 
 ```
-spring_boot_questions.html   كل حاجة: الـ248 سؤال، الاختيارات، الإجابات، الشرح، والتصميم
-vercel.json                  إعداد النشر على Vercel
-docs/screenshots/            الصورة اللي فوق
+spring_boot_questions.html   المصدر: الـ248 سؤال والاختيارات والإجابات والشرح والتصميم
+build.mjs                    تصغير الصفحة في dist/ مع الفحوصات
+server.mjs                   سيرفر ستاتيك للإنتاج مع gzip وETag و/healthz
+nginx.conf                   إعداد nginx داخل صورة Docker
+vercel.json                  إعداد النشر على Vercel (بيبني dist/)
+tests/                       اختبارات البناء والسيرفر
+docs/screenshots/            الصور اللي فوق
 ```
+
+## لو عايز تعدّل
+
+عدّل `spring_boot_questions.html` مباشرة، وبعدين:
+
+```bash
+npm run build
+```
+
+لو عدد الأسئلة اتغير، عدّل الرقم في `build.mjs` (بيدور على 248).
 
 ## الترخيص
 
