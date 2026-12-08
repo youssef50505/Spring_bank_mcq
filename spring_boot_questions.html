@@ -404,7 +404,7 @@
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `@SpringBootApplication` دي annotation سحرية في Spring Boot، بتجمع تلاتة annotations أساسية في واحدة عشان تسهل علينا الشغل وتخلي الكود أنضف: 1.</div>
+                <div class="explanation-text">الـ `@SpringBootApplication` دي annotation سحرية في Spring Boot، بتجمع تلاتة annotations أساسية في واحدة عشان تسهل علينا الشغل وتخلي الكود أنضف: `@SpringBootConfiguration` اللي جواها `@Configuration` فبتقول لـ Spring إن الكلاس ده مصدر للـ bean definitions، و`@EnableAutoConfiguration` اللي بتخلي Spring Boot يظبط الـ beans اللي إنت مش كاتبها بنفسك على حسب اللي موجود في الـ classpath، و`@ComponentScan` اللي بتخلي Spring يدور على الـ components في الباكدج اللي تحت الكلاس ده ويسجلها.</div>
             </div>
         </div>
         <div class="question-block">
@@ -446,7 +446,7 @@
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `pom.</div>
+                <div class="explanation-text">الـ `pom.xml` هو وصف المشروع في Maven: فيه `groupId` و`artifactId` و`version`، وبيعرف الـ dependencies اللي المشروع محتاجها فـ Maven ينزلها، وبيظبط الـ plugins والـ build lifecycle زي `compile` و`test` و`package`، وبيورث إعدادات جاهزة من parent زي `spring-boot-starter-parent`. عشان كده هو اللي بيدير الـ dependencies والـ build والـ plugins، مش بيئة التشغيل ولا الاتصال بالداتابيز.</div>
             </div>
         </div>
         <div class="question-block">
@@ -572,7 +572,7 @@
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">ملفات الـ `application.</div>
+                <div class="explanation-text">ملفات الـ `application.properties` و`application.yml` هي مكان إعدادات التطبيق في Spring Boot: إعدادات الداتابيز (`spring.datasource.*`)، والبورت (`server.port`)، ومستوى اللوج، وأي property بتقراها بـ `@Value` أو `@ConfigurationProperties`. Spring Boot بيحمّلها أوتوماتيك من الـ classpath وقت التشغيل، فتقدر تغيّر السلوك من غير ما تعيد بناء الكود.</div>
             </div>
         </div>
         <div class="question-block">
@@ -677,7 +677,7 @@
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `@Value` annotation بنستخدمها عشان نحقن (inject) قيم من ملفات الـ properties (زي `application.</div>
+                <div class="explanation-text">الـ `@Value` annotation بنستخدمها عشان نحقن (inject) قيم من ملفات الـ properties (زي `application.properties`) جوه الـ bean: بتكتب `@Value(&quot;${property.name}&quot;)` على الـ field أو الـ constructor parameter وSpring بيجيب القيمة من الـ `Environment` وقت إنشاء الـ bean. ولو عايز قيمة افتراضية تكتبها كده `@Value(&quot;${property.name:defaultValue}&quot;)`.</div>
             </div>
         </div>
         <div class="question-block">
@@ -782,7 +782,7 @@
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `SpringApplication.</div>
+                <div class="explanation-text">الـ `SpringApplication.run()` هي نقطة البداية: بتنشئ الـ `ApplicationContext`، وتعمل component scan وتسجل الـ beans، وتشغّل الـ auto-configuration، وتشغّل الـ embedded server زي Tomcat لو المشروع web، وبعدها ترجع الـ context وتفضل الشغل شغال. عشان كده هي اللي بتعمل bootstrap للتطبيق وتطلقه من الـ `main`.</div>
             </div>
         </div>
         <div class="question-block">
@@ -929,7 +929,7 @@
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">لو عندك ملف properties غير `application.</div>
+                <div class="explanation-text">لو عندك ملف properties غير `application.properties`، بتحمّله بـ `@PropertySource(&quot;classpath:my-custom.properties&quot;)` على كلاس `@Configuration`، وبعدها تقرا القيم اللي فيه بـ `@Value` أو `@ConfigurationProperties`. ولو الملف بره الـ classpath بتستخدم `file:` بدل `classpath:`.</div>
             </div>
         </div>
         <div class="question-block">
@@ -971,7 +971,7 @@
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">عشان تقفل Spring Boot application بشكل سليم (gracefully)، يعني تدي فرصة للـ application إنه يقفل كل الـ resources بتاعته وينفذ أي shutdown hooks، بتستخدم `SpringApplication.</div>
+                <div class="explanation-text">عشان تقفل Spring Boot application بشكل سليم (gracefully)، يعني تدي فرصة للـ application إنه يقفل كل الـ resources بتاعته وينفذ أي shutdown hooks، بتستخدم `SpringApplication.exit(context)` اللي بترجع exit code بعد ما تقفل الـ `ApplicationContext`. ولو عايز الـ JVM تنتهي فعلاً بعد كده بتنادي `System.exit(code)` بالكود اللي رجع.</div>
             </div>
         </div>
         <div class="question-block">
@@ -1355,7 +1355,7 @@ derived query method in Spring Data JPA?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `LazyInitializationException` دي مشكلة شائعة بتحصل لما بتحاول تعمل access لـ lazily-loaded association (يعني علاقة تم تحميلها بـ `FetchType.</div>
+                <div class="explanation-text">الـ `LazyInitializationException` دي مشكلة شائعة بتحصل لما بتحاول تعمل access لـ lazily-loaded association (يعني علاقة تم تحميلها بـ `FetchType.LAZY`) بعد ما الـ session أو الـ persistence context اتقفل. الحل إنك تقراها جوه transaction، أو تجيبها مع الأب بـ fetch join أو `@EntityGraph`، أو تحدد `FetchType.EAGER` لو فعلاً محتاجها دايماً.</div>
             </div>
         </div>
         <div class="question-block">
@@ -1418,7 +1418,7 @@ derived query method in Spring Data JPA?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">لما بتظبط الـ `spring.</div>
+                <div class="explanation-text">لما بتظبط الـ `spring.jpa.hibernate.ddl-auto` على `update`، Hibernate بيقارن الـ entities بالجداول اللي في الداتابيز وبيعمل تعديلات تدريجية: بيضيف جداول وأعمدة ناقصة ويعدّل الأنواع اللي اتغيرت، من غير ما يمسح بيانات موجودة. لكنه مش بيمسح أعمدة ولا جداول قديمة، ومش بديل عن migrations مضبوطة زي Flyway أو Liquibase، عشان كده في الإنتاج بيفضلوا `validate` مع migration tool.</div>
             </div>
         </div>
         <div class="question-block">
@@ -1481,7 +1481,7 @@ derived query method in Spring Data JPA?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `@GetMapping` annotation هي اختصار لـ `@RequestMapping(method = RequestMethod.</div>
+                <div class="explanation-text">الـ `@GetMapping` annotation هي اختصار لـ `@RequestMapping(method = RequestMethod.GET)`، فبتخلي الـ handler method يستقبل طلبات GET بس على الـ path اللي بتحدده. ونفس الفكرة في `@PostMapping` و`@PutMapping` و`@DeleteMapping` لكل HTTP method.</div>
             </div>
         </div>
         <div class="question-block">
@@ -1502,7 +1502,7 @@ derived query method in Spring Data JPA?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `@PostMapping` annotation هي اختصار لـ `@RequestMapping(method = RequestMethod.</div>
+                <div class="explanation-text">الـ `@PostMapping` annotation هي اختصار لـ `@RequestMapping(method = RequestMethod.POST)`، فبتخلي الـ handler method يستقبل طلبات POST بس، ودي اللي بتستخدمها عادة لإرسال بيانات جديدة في الـ request body.</div>
             </div>
         </div>
         <div class="question-block">
@@ -1523,7 +1523,7 @@ derived query method in Spring Data JPA?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `@PutMapping` annotation هي اختصار لـ `@RequestMapping(method = RequestMethod.</div>
+                <div class="explanation-text">الـ `@PutMapping` annotation هي اختصار لـ `@RequestMapping(method = RequestMethod.PUT)`، فبتخلي الـ handler method يستقبل طلبات PUT بس، ودي بتستخدمها عادة لتحديث مورد موجود بالكامل.</div>
             </div>
         </div>
         <div class="question-block">
@@ -1544,7 +1544,7 @@ derived query method in Spring Data JPA?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `@DeleteMapping` annotation هي اختصار لـ `@RequestMapping(method = RequestMethod.</div>
+                <div class="explanation-text">الـ `@DeleteMapping` annotation هي اختصار لـ `@RequestMapping(method = RequestMethod.DELETE)`، فبتخلي الـ handler method يستقبل طلبات DELETE بس، ودي اللي بتستخدمها لمسح مورد.</div>
             </div>
         </div>
         <div class="question-block">
@@ -1796,7 +1796,7 @@ derived query method in Spring Data JPA?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">في الإصدارات الجديدة من Spring Security (من Spring Boot 2.</div>
+                <div class="explanation-text">في الإصدارات الجديدة من Spring Security (من Spring Boot 2.7 وSpring Security 5.7) الـ `WebSecurityConfigurerAdapter` اتعملها deprecate، والطريقة المفضلة بقت إنك تعرّف bean من نوع `SecurityFilterChain` بياخد `HttpSecurity` كـ parameter وتظبط فيه الـ rules، وده كمان بيخليك تعرّف أكتر من filter chain لو محتاج.</div>
             </div>
         </div>
         <div class="question-block">
@@ -2322,7 +2322,7 @@ derived query method in Spring Data JPA?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">عشان تفعل HTTP Basic Authentication في Spring Security، كل اللي عليك إنك تستدعي الـ `http.</div>
+                <div class="explanation-text">عشان تفعل HTTP Basic Authentication في Spring Security، كل اللي عليك إنك تستدعي الـ `http.httpBasic()` جوه الـ `SecurityFilterChain`، فبيقرا الـ `Authorization` header ويطابق الـ username والـ password مع الـ `UserDetailsService`، ولو مش متطابقين بيرجع 401 مع `WWW-Authenticate`. مناسبة للـ APIs والاختبار، مش لواجهات المستخدم.</div>
             </div>
         </div>
         <div class="question-block">
@@ -2343,7 +2343,7 @@ derived query method in Spring Data JPA?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">عشان تفعل form-based authentication في Spring Security، بتستخدم الـ `http.</div>
+                <div class="explanation-text">عشان تفعل form-based authentication في Spring Security، بتستخدم الـ `http.formLogin()` جوه الـ `SecurityFilterChain`، فبتطلع صفحة login جاهزة على `/login` بتاخد username وpassword من form، ولو نجحت بتحولك للصفحة اللي كنت طالبها، ولو فشلت بترجعك للصفحة مع رسالة error.</div>
             </div>
         </div>
         <div class="question-block">
@@ -3567,7 +3567,7 @@ observability refer to in the context of Spring Boot applications?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ Circuit Breaker pattern ليه تلات حالات أساسية: 1.</div>
+                <div class="explanation-text">الـ Circuit Breaker pattern ليه تلات حالات أساسية: `Closed` والطلبات بتعدي عادي وبيتحسب الفشل، ولما نسبة الفشل تعدي الحد بيتحول لـ `Open` فيرفض الطلبات فوراً من غير ما يروح للخدمة، وبعد مدة انتظار بيروح لـ `Half-Open` فيسمح بعدد محدود من الطلبات التجريبية، لو نجحت يرجع `Closed` ولو فشلت يرجع `Open` تاني.</div>
             </div>
         </div>
         <div class="question-block">
@@ -4156,7 +4156,7 @@ contract-first development mean in the context of REST APIs?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `@TestPropertySource` annotation بتسمحلك تحدد properties خاصة بالـ test class بتاعك، واللي هتعمل override لأي properties موجودة في الـ `application.</div>
+                <div class="explanation-text">الـ `@TestPropertySource` annotation بتسمحلك تحدد properties خاصة بالـ test class بتاعك، واللي هتعمل override لأي properties موجودة في الـ `application.properties` من غير ما تلمس الملف الأصلي. بتكتبها فوق الكلاس زي `@TestPropertySource(properties = {&quot;server.port=0&quot;})` أو `@TestPropertySource(locations = &quot;classpath:test.properties&quot;)`، ودي أعلى أولوية من `application.properties`.</div>
             </div>
         </div>
         <div class="question-block">
@@ -4429,7 +4429,7 @@ contract-first development mean in the context of REST APIs?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `WebFlux.</div>
+                <div class="explanation-text">الـ `WebFlux.fn` هو الـ functional web framework في Spring WebFlux: بتعرّف الـ routes بـ `RouterFunction` والـ handlers بـ `HandlerFunction` بدل الـ annotations زي `@GetMapping`، فبتاخد composition واضح وستايل functional، وبيشتغل reactive بـ `Mono` و`Flux` فوق Netty.</div>
             </div>
         </div>
         <div class="question-block">
@@ -4618,7 +4618,7 @@ contract-first development mean in the context of REST APIs?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ Circuit Breaker pattern ليه تلات حالات أساسية: 1.</div>
+                <div class="explanation-text">الـ Circuit Breaker pattern ليه تلات حالات أساسية: `Closed` والطلبات بتعدي عادي وبيتحسب الفشل، ولما نسبة الفشل تعدي الحد بيتحول لـ `Open` فيرفض الطلبات فوراً من غير ما يروح للخدمة، وبعد مدة انتظار بيروح لـ `Half-Open` فيسمح بعدد محدود من الطلبات التجريبية، لو نجحت يرجع `Closed` ولو فشلت يرجع `Open` تاني.</div>
             </div>
         </div>
         <div class="question-block">
@@ -5206,7 +5206,7 @@ contract-first development mean in the context of REST APIs?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `@TestPropertySource` annotation بتسمحلك تحدد properties خاصة بالـ test class بتاعك، واللي هتعمل override لأي properties موجودة في الـ `application.</div>
+                <div class="explanation-text">الـ `@TestPropertySource` annotation بتسمحلك تحدد properties خاصة بالـ test class بتاعك، واللي هتعمل override لأي properties موجودة في الـ `application.properties` من غير ما تلمس الملف الأصلي. بتكتبها فوق الكلاس زي `@TestPropertySource(properties = {&quot;server.port=0&quot;})` أو `@TestPropertySource(locations = &quot;classpath:test.properties&quot;)`، ودي أعلى أولوية من `application.properties`.</div>
             </div>
         </div>
         <div class="question-block">
@@ -5479,7 +5479,7 @@ contract-first development mean in the context of REST APIs?</div>
             
             <div class="explanation-section">
                 <div class="explanation-label">الشرح:</div>
-                <div class="explanation-text">الـ `WebFlux.</div>
+                <div class="explanation-text">الـ `WebFlux.fn` هو الـ functional web framework في Spring WebFlux: بتعرّف الـ routes بـ `RouterFunction` والـ handlers بـ `HandlerFunction` بدل الـ annotations زي `@GetMapping`، فبتاخد composition واضح وستايل functional، وبيشتغل reactive بـ `Mono` و`Flux` فوق Netty.</div>
             </div>
         </div>
         <div class="question-block">
