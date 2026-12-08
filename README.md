@@ -8,13 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![HTML](https://img.shields.io/badge/HTML-single%20file-e34f26)
 
-<img src="docs/screenshots/home.png" alt="صفحة بنك الأسئلة: العنوان، وأول سؤال عن @SpringBootApplication مع الاختيارات والإجابة الصحيحة والشرح" width="860">
-
 </div>
-
-<p align="center">
-  <img src="docs/screenshots/mobile.png" alt="الشكل على الموبايل" width="260">
-</p>
 
 ## إيه ده؟
 
@@ -40,6 +34,16 @@
 - تنسيق طباعة جاهز: كل سؤال مايتقطعش بين صفحتين لو طبعتها
 - تصميم موبايل، والخيارات بتتقري على شاشة صغيرة من غير سكرول أفقي
 - بناء إنتاجي: بيصغّر الصفحة ويطلع `dist/`، ومعاه سيرفر جاهز وDockerfile
+
+## لقطات الشاشة (Screenshots)
+
+<img src="docs/screenshots/home.png" alt="صفحة بنك الأسئلة: العنوان، وأول سؤال عن @SpringBootApplication مع الاختيارات والإجابة الصحيحة والشرح" width="860">
+
+*على الديسكتوب بعرض 1350 بكسل: أول سؤال بالاختيارات الأربعة، الإجابة الصحيحة ملوّنة والشرح تحتها.*
+
+<img src="docs/screenshots/mobile.png" alt="الشكل على الموبايل" width="260">
+
+*على الموبايل بعرض 390 بكسل: نفس السؤال بدون تمرير أفقي.*
 
 ## التشغيل
 
